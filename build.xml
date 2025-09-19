@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project name="JavaScopeExample" default="compile" basedir=".">
+    
+    <description>
+        Java Scope Example - Demonstrates OOP concepts including inheritance,
+        encapsulation, access modifiers, and inner classes.
+    </description>
+    
+    <!-- Properties -->
+    <property name="src.dir" location="src"/>
+    <property name="bin.dir" location="bin"/>
+    <property name="docs.dir" location="docs"/>
+    <property name="jar.file" location="JavaScopeExample.jar"/>
+    <property name="main.class" value="main.Main"/>
+    
+    <!-- Initialize build directories -->
+    <target name="init">
+        <mkdir dir="${bin.dir}"/>
+        <mkdir dir="${docs.dir}"/>
+    </target>
+    
+    <!-- Compile Java sources -->
+    <target name="compile" depends="init" description="Compile Java source files">
+        <javac srcdir="${src.dir}" 
+               destdir="${bin.dir}" 
+               classpath="${src.dir}"
+               includeantruntime="false"
+               debug="true">
+            <compilerarg value="-Xlint:all"/>
+        </javac>
+        <echo message="Compilation completed successfully!"/>
+    </target>
+    
+    <!-- Run the main program -->
+    <target name="run" depends="compile" description="Run the main program">
+        <java classname="${main.class}" classpath="${bin.dir}" fork="true">
+            <jvmarg value="-Xms64m"/>
+            <jvmarg value="-Xmx128m"/>
+        </java>
+    </target>
+    
+    <!-- Create JAR file -->
+    <target name="jar" depends="compile" description="Create executable JAR">
+        <jar destfile="${jar.file}" basedir="${bin.dir}">
+            <manifest>
+                <attribute name="Main-Class" value="${main.class}"/>
+                <attribute name="Implementation-Title" value="Java Scope Example"/>
+                <attribute name="Implementation-Version" value="1.0"/>
+            </manifest>
+        </jar>
+        <echo message="JAR file created: ${jar.file}"/>
+    </target>
+    
+    <!-- Generate JavaDoc -->
+    <target name="javadoc" depends="init" description="Generate JavaDoc documentation">
+        <javadoc sourcepath="${src.dir}"
+                 destdir="${docs.dir}/javadoc"
+                 packagenames="main.*,util.*"
+                 windowtitle="Java Scope Example"
+                 doctitle="Java Scope Example - OOP Concepts"
+                 author="true"
+                 version="true"
+                 use="true">
+            <classpath>
+                <pathelement path="${src.dir}"/>
+            </classpath>
+        </javadoc>
+        <echo message="JavaDoc generated in ${docs.dir}/javadoc/"/>
+    </target>
+    
+    <!-- Clean compiled files -->
+    <target name="clean" description="Clean compiled files">
+        <delete dir="${bin.dir}"/>
+        <delete file="${jar.file}"/>
+        <echo message="Clean completed."/>
+    </target>
+    
+    <!-- Clean all generated files -->
+    <target name="clean-all" depends="clean" description="Clean all generated files">
+        <delete dir="${docs.dir}"/>
+        <echo message="Complete cleanup finished."/>
+    </target>
+    
+    <!-- Show project information -->
+    <target name="info" description="Show project information">
+        <echo message="Java Scope Example Project"/>
+        <echo message="=========================="/>
+        <echo message="Demonstrates Object-Oriented Programming concepts:"/>
+        <echo message="• Inheritance (Student extends Person)"/>
+        <echo message="• Encapsulation (access modifiers)"/>
+        <echo message="• Method Overriding (toString methods)"/>
+        <echo message="• Constructor Overloading"/>
+        <echo message="• Inner Classes (Grade in Student)"/>
+        <echo message="• Package Organization"/>
+    </target>
+    
+</project>
